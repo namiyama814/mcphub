@@ -1,0 +1,65 @@
+{
+  "name": "mcphub",
+  "version": "1.0.0",
+  "description": "Remote MCP gateway for Cloudflare Workers",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:ui": "astro dev",
+    "build": "astro build",
+    "typecheck": "tsc --noEmit && astro check",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "deploy:check": "npm run build && wrangler deploy --dry-run",
+    "types": "wrangler types --env-interface GeneratedEnv --strict-vars=false",
+    "dev:test": "node scripts/e2e-server.mjs",
+    "check": "npm run typecheck && npm run lint && npm test && npm run deploy:check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/namiyama814/mcphub.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/namiyama814/mcphub/issues"
+  },
+  "homepage": "https://github.com/namiyama814/mcphub#readme",
+  "dependencies": {
+    "@cfworker/json-schema": "^4.1.7",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "hono": "^4.13.23",
+    "ipaddr.js": "^2.5.0",
+    "jose": "^6.2.19",
+    "lucide": "^1.84.0",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/vitest-plugin": "^1.10.1",
+    "@eslint/js": "^10.0.1",
+    "@hono/node-server": "^2.1.11",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "jsonc-parser": "^3.3.1",
+    "mcp-v1": "npm:@modelcontextprotocol/sdk@^1.32.2",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.169.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}

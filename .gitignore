@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars
+.env
+playwright-report/
+test-results/
+coverage/
+node_modules

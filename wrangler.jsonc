@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mcphub",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mcphub",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "UPSTREAM", "class_name": "UpstreamConnection" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UpstreamConnection"] }],
+  "triggers": { "crons": ["17 * * * *"] },
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 },
+  },
+  "vars": {
+    "APP_ENV": "production",
+    "PUBLIC_URL": "https://gateway.example.com",
+    "ACCESS_TEAM_DOMAIN": "https://your-team.cloudflareaccess.com",
+    "ACCESS_AUD": "replace-with-access-audience",
+    "ADMIN_EMAIL": "admin@example.com",
+    "OUTBOUND_HOSTS": "",
+    "ENCRYPTION_KEY_ID": "v1",
+  },
+}

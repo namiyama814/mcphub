@@ -1,0 +1,19 @@
+---
+import '../../ui/style.css';
+import { ja, type Section } from '../../ui/messages';
+export function getStaticPaths() { return ['dashboard','servers','tools','groups','tokens','logs','settings','consent'].map(section=>({params:{section}})); }
+const section=Astro.params.section as Section;
+const nav=[['dashboard','layout-dashboard'],['servers','server'],['tools','wrench'],['groups','layers'],['tokens','key-round'],['logs','list-filter'],['settings','settings']] as const;
+---
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><meta name="color-scheme" content="light dark"/><title>{ja[section]} · MCP Hub</title></head>
+<body data-section={section}>
+ <aside id="sidebar"><a class="brand" href="/admin/dashboard"><i data-lucide="network"></i><span>MCP Hub</span></a>
+ <nav aria-label="メインナビゲーション">{nav.map(([key,icon])=><a href={`/admin/${key}`} aria-current={key===section?'page':undefined}><i data-lucide={icon}></i><span>{ja[key]}</span></a>)}</nav>
+ <div class="sidebar-bottom"><span class="workspace-label">ワークスペース</span><span id="identity">読み込み中</span><a href="/cdn-cgi/access/logout"><i data-lucide="log-out"></i>ログアウト</a></div></aside>
+ <div class="main-shell"><header><button class="icon-button mobile-menu" aria-label="メニューを開く" id="menu-toggle"><i data-lucide="menu"></i></button><span class="breadcrumb">ワークスペース <span>/</span> {ja[section]}</span><button class="icon-button" id="theme-toggle" aria-label="テーマを切り替える"><i data-lucide="sun-moon"></i></button></header>
+ <main><div class="page-heading"><h1>{ja[section]}</h1><div id="page-actions"></div></div><div id="notice" role="status" aria-live="polite"></div><div id="content" aria-busy="true"><div class="loading"><span class="spinner"></span>読み込み中</div></div><section id="editor" hidden></section></main>
+ <footer><span>MCP Hub</span><span id="environment"></span></footer></div>
+ <dialog id="secret-dialog"><div class="dialog-heading"><h2>アクセストークン</h2><button class="icon-button" id="secret-close" aria-label="閉じる"><i data-lucide="x"></i></button></div><p>このトークンは一度だけ表示されます。</p><code id="issued-token"></code><button id="copy-token" class="button primary"><i data-lucide="copy"></i>トークンをコピー</button></dialog>
+ <script>import '../../ui/app';</script>
+</body></html>
